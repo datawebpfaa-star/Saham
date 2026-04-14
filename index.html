@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StockNexa - Investasi Modern</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0f172a;
+  color: white;
+}
+
+/* NAVBAR */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 30px;
+  background: #020617;
+}
+.navbar h2 { color: #22c55e; }
+
+/* HERO */
+.hero {
+  text-align: center;
+  padding: 60px 20px;
+}
+.hero h1 {
+  font-size: 40px;
+}
+.hero span {
+  color: #22c55e;
+}
+
+/* CARD */
+.card {
+  background: #1e293b;
+  padding: 20px;
+  border-radius: 12px;
+  max-width: 400px;
+  margin: auto;
+}
+
+input, select {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 6px;
+  border: none;
+}
+
+button {
+  background: #22c55e;
+  border: none;
+  padding: 12px;
+  margin-top: 15px;
+  width: 100%;
+  border-radius: 6px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* TESTIMONI */
+.testi {
+  margin-top: 40px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.testi p {
+  display: inline-block;
+  padding: 10px 30px;
+  animation: scroll 15s linear infinite;
+}
+@keyframes scroll {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+  <h2>StockNexa</h2>
+  <p>Login</p>
+</div>
+
+<div class="hero">
+  <h1>Investasi Mulai <span>50K</span></h1>
+  <p>Platform investasi modern & mudah</p>
+</div>
+
+<div class="card">
+  <label>Modal</label>
+  <input type="number" id="modal" value="50000">
+
+  <label>Pilih Saham</label>
+  <select id="saham">
+    <option value="0.1">BBCA (+10%)</option>
+    <option value="0.15">TLKM (+15%)</option>
+    <option value="0.07">ANTM (+7%)</option>
+  </select>
+
+  <button onclick="hitung()">Hitung Profit</button>
+  <h3 id="hasil"></h3>
+
+  <button onclick="join()">Mulai Investasi</button>
+</div>
+
+<div class="testi">
+  <p>⭐⭐⭐⭐⭐ "Profit cepat banget!"</p>
+  <p>⭐⭐⭐⭐⭐ "Cocok buat pemula!"</p>
+  <p>⭐⭐⭐⭐⭐ "Modal kecil hasil besar!"</p>
+</div>
+
+<script>
+function hitung() {
+  let modal = document.getElementById("modal").value;
+  let persen = document.getElementById("saham").value;
+  let hasil = modal * (1 + persen);
+
+  document.getElementById("hasil").innerText =
+    "Estimasi: Rp " + hasil.toLocaleString();
+}
+
+function join() {
+  window.location.href = "https://t.me/username_kamu";
+}
+</script>
+
+</body>
+</html>
